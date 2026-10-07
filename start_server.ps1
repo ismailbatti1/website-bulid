@@ -1,6 +1,6 @@
 param(
     [int]$Port = 8080,
-    [string]$Directory = "C:\Users\User\Downloads\stitch_apparel_manufacturer_b2b_portal (1)"
+    [string]$Directory = $PSScriptRoot
 )
 
 $listener = New-Object System.Net.HttpListener
@@ -10,8 +10,9 @@ $listener.Prefixes.Add($prefix)
 try {
     $listener.Start()
     Write-Host "================================================="
-    Write-Host " KhyberApex Portal Local Server running!"
+    Write-Host " Noor Layers MFG Portal & AI OS Server running!"
     Write-Host " URL: $prefix"
+    Write-Host " Admin Portal: ${prefix}admin.html"
     Write-Host " Serving directory: $Directory"
     Write-Host " Press Ctrl+C to stop the server"
     Write-Host "================================================="

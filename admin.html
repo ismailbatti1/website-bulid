@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Noor Layers AI Operating System — Executive Business Command Center</title>
+  
+  <!-- Material Symbols & Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS & Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#101417",
+            "surface-dim": "#0b0f11",
+            "surface-container-lowest": "#0b0f11",
+            "surface-container-low": "#15191c",
+            "surface-container": "#1d2023",
+            "surface-container-high": "#272a2d",
+            "surface-container-highest": "#323538",
+            primary: "#bec7d6",
+            secondary: "#e9c176",
+            "secondary-fixed": "#ffdea5",
+            "on-secondary-fixed": "#261900",
+            "on-surface": "#e0e2e6",
+            "on-surface-variant": "#9ba0a6",
+            "outline-variant": "#3c4043",
+            outline: "#5f6368"
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Hanken Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #101417; }
+    ::-webkit-scrollbar-thumb { background: #272a2d; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e9c176; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================================= -->
+  <!-- TOP EXECUTIVE CONTROL BAR                                                 -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-50 w-full bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="max-w-[1720px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Hub Status -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="/" class="flex items-center gap-2.5 group" title="Return to Public Website">
+          <div class="w-8 h-8 rounded bg-secondary/20 border border-secondary/50 flex items-center justify-center font-bold text-secondary text-xs tracking-wider shadow-inner group-hover:scale-105 transition-transform">NL</div>
+          <div>
+            <div class="font-display font-bold text-sm tracking-tight text-on-surface uppercase flex items-center gap-1.5">
+              <span>Noor Layers</span><span class="text-secondary">.ai OS</span>
+            </div>
+            <div class="text-[10px] text-on-surface-variant font-mono">Sialkot Hub • Active</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Central AI Command Bar (Universal NLP Router) -->
+      <div class="flex-1 max-w-3xl relative">
+        <div class="relative flex items-center bg-surface-container-low border border-outline-variant/50 hover:border-secondary/60 focus-within:border-secondary rounded-lg transition-colors shadow-inner">
+          <span class="material-symbols-outlined text-secondary pl-3 pr-2 text-[20px]">psychology</span>
+          <input 
+            id="central-ai-cmd-input" 
+            type="text" 
+            placeholder="Type any command: 'Show today's leads', 'Find serious clients', 'Check website', 'Send WhatsApp report'..." 
+            class="w-full bg-transparent py-2.5 text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none"
+          />
+          <div class="flex items-center gap-1.5 pr-2">
+            <kbd class="hidden sm:inline-block px-1.5 py-0.5 bg-surface-container text-[10px] text-on-surface-variant font-mono rounded border border-outline-variant/40">Ctrl+K</kbd>
+            <button id="central-ai-cmd-btn" class="px-3 py-1 bg-secondary text-on-secondary-fixed text-xs font-bold rounded flex items-center gap-1 hover:bg-secondary-fixed transition-colors">
+              <span>Run</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Owner Profile & Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="window.NoorApp.sendWhatsAppReport()" title="Send Instant Briefing to Owner WhatsApp" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950/40 border border-emerald-600/40 text-emerald-300 hover:bg-emerald-900/60 text-xs font-semibold rounded transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-emerald-400">chat</span>
+          <span>WhatsApp Report</span>
+        </button>
+
+        <a href="/" target="_blank" class="p-2 text-on-surface-variant hover:text-secondary rounded bg-surface-container border border-outline-variant/30" title="Open Public Website">
+          <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+        </a>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-outline-variant/30">
+          <div class="w-8 h-8 rounded-full bg-secondary/20 border border-secondary/50 text-secondary font-bold text-xs flex items-center justify-center">IB</div>
+          <div class="hidden xl:block text-left">
+            <div class="text-xs font-bold text-on-surface">Ismail Bhatti</div>
+            <div class="text-[10px] text-emerald-400 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Owner &amp; Admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick NLP Command Pills -->
+    <div class="border-t border-outline-variant/15 bg-surface-container-low/60 px-4 lg:px-6 py-1.5 flex items-center gap-2 overflow-x-auto text-[11px] text-on-surface-variant font-mono">
+      <span class="shrink-0 text-secondary font-bold flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">bolt</span> Quick Prompts:
+      </span>
+      <button onclick="window.NoorApp.processAiCommand('Show me today\'s leads')" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 shrink-0 text-on-surface hover:text-secondary">Show today's leads</button>
+      <button onclick="window.NoorApp.processAiCommand('Find serious clients')" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 shrink-0 text-on-surface hover:text-secondary">Find serious clients</button>
+      <button onclick="window.NoorApp.processAiCommand('Check the website')" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 shrink-0 text-on-surface hover:text-secondary">Check website</button>
+      <button onclick="window.NoorApp.processAiCommand('Check SEO')" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 shrink-0 text-on-surface hover:text-secondary">Check SEO</button>
+      <button onclick="window.NoorApp.processAiCommand('How many people replied today?')" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 shrink-0 text-on-surface hover:text-secondary">Inbox replies</button>
+      <button onclick="window.NoorApp.processAiCommand('Create today\'s social posts')" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-high rounded border border-outline-variant/20 shrink-0 text-on-surface hover:text-secondary">Create social posts</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- DYNAMIC AI COMMAND EXECUTION DRAWER                                       -->
+  <!-- ========================================================================= -->
+  <div id="ai-command-result" class="hidden bg-surface-container-low border-b-2 border-secondary p-4 lg:px-8 shadow-2xl transition-all">
+    <div class="max-w-[1720px] mx-auto">
+      <div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant/20">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary">psychology</span>
+          <h3 id="ai-command-title" class="font-display font-bold text-sm text-on-surface">AI Command Response</h3>
+          <span id="ai-command-agent-badge" class="px-2 py-0.5 bg-secondary/15 text-secondary text-[11px] font-mono font-bold rounded">Lead Hunter</span>
+        </div>
+        <button onclick="document.getElementById('ai-command-result').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface p-1">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div id="ai-command-content" class="text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- TOAST NOTIFICATION                                                        -->
+  <!-- ========================================================================= -->
+  <div id="toast-notification" class="hidden fixed bottom-6 right-6 z-50 bg-surface-container-highest border border-secondary/50 text-on-surface px-4 py-3 rounded-lg shadow-2xl text-xs max-w-sm"></div>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE LAYOUT (SIDEBAR + 19 VIEW PANES)                           -->
+  <!-- ========================================================================= -->
+  <div class="flex-1 flex max-w-[1720px] w-full mx-auto">
+    
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant/30 py-4 flex flex-col justify-between hidden lg:flex">
+      <div class="space-y-6 px-3">
+        
+        <!-- Pillar 1: Operations -->
+        <div>
+          <div class="px-3 mb-1 text-[10px] font-mono uppercase tracking-wider text-on-surface-variant/60 font-bold">Core Management</div>
+          <nav class="space-y-0.5">
+            <a href="#" data-section="overview" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors bg-secondary/15 text-secondary font-bold border-l-2 border-secondary">
+              <span class="material-symbols-outlined text-[18px]">dashboard</span>
+              <span>Overview</span>
+            </a>
+            <a href="#" data-section="leads" class="admin-nav-item flex items-center justify-between px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">person_search</span>
+                <span>Leads</span>
+              </div>
+              <span id="leads-count-badge" class="px-1.5 py-0.2 bg-secondary/20 text-secondary text-[10px] font-mono rounded">41</span>
+            </a>
+            <a href="#" data-section="companies" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">domain</span>
+              <span>Companies</span>
+            </a>
+            <a href="#" data-section="contacts" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">contacts</span>
+              <span>Contacts</span>
+            </a>
+            <a href="#" data-section="orders" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+              <span>Orders Pipeline</span>
+            </a>
+            <a href="#" data-section="quotes" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">request_quote</span>
+              <span>Quotes &amp; Costs</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Pillar 2: Outreach & Communication -->
+        <div>
+          <div class="px-3 mb-1 text-[10px] font-mono uppercase tracking-wider text-on-surface-variant/60 font-bold">Outreach &amp; Inbound</div>
+          <nav class="space-y-0.5">
+            <a href="#" data-section="outreach" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+              <span>Email Outreach</span>
+            </a>
+            <a href="#" data-section="email" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">inbox</span>
+              <span>Inbox &amp; Replies</span>
+            </a>
+            <a href="#" data-section="whatsapp" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">chat</span>
+              <span>WhatsApp Cloud</span>
+            </a>
+            <a href="#" data-section="social" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">share</span>
+              <span>Social Media</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Pillar 3: Website & Marketing -->
+        <div>
+          <div class="px-3 mb-1 text-[10px] font-mono uppercase tracking-wider text-on-surface-variant/60 font-bold">Website &amp; Catalog</div>
+          <nav class="space-y-0.5">
+            <a href="#" data-section="website" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">language</span>
+              <span>Website Manager</span>
+            </a>
+            <a href="#" data-section="products" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">checkroom</span>
+              <span>Products &amp; Specs</span>
+            </a>
+            <a href="#" data-section="seo" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">troubleshoot</span>
+              <span>SEO Manager</span>
+            </a>
+            <a href="#" data-section="content" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">article</span>
+              <span>Content Planner</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Pillar 4: Autonomous Engine -->
+        <div>
+          <div class="px-3 mb-1 text-[10px] font-mono uppercase tracking-wider text-on-surface-variant/60 font-bold">Autonomous Engine</div>
+          <nav class="space-y-0.5">
+            <a href="#" data-section="agents" class="admin-nav-item flex items-center justify-between px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+                <span>AI Agents</span>
+              </div>
+              <span class="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-400 text-[10px] font-mono rounded">14 Active</span>
+            </a>
+            <a href="#" data-section="automations" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">account_tree</span>
+              <span>n8n Automations</span>
+            </a>
+            <a href="#" data-section="reports" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">analytics</span>
+              <span>Reports &amp; Analytics</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Pillar 5: Platform Settings -->
+        <div>
+          <div class="px-3 mb-1 text-[10px] font-mono uppercase tracking-wider text-on-surface-variant/60 font-bold">Configuration</div>
+          <nav class="space-y-0.5">
+            <a href="#" data-section="settings" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">settings</span>
+              <span>Settings &amp; APIs</span>
+            </a>
+            <a href="#" data-section="logs" class="admin-nav-item flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[18px]">terminal</span>
+              <span>Audit Logs &amp; Health</span>
+            </a>
+          </nav>
+        </div>
+
+      </div>
+
+      <!-- Bottom System Health Indicator -->
+      <div class="p-3 mx-3 bg-surface-container-low border border-outline-variant/30 rounded text-xs space-y-1">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-on-surface-variant">System Status</span>
+          <span class="text-emerald-400 font-bold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            100% Ready
+          </span>
+        </div>
+        <div class="text-[10px] text-on-surface-variant font-mono">Postgres • n8n • Gemini</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT WORKSPACE -->
+    <main class="flex-1 p-4 lg:p-8 overflow-y-auto">
+      
+      <!-- View Title Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-outline-variant/20 mb-6">
+        <div>
+          <div class="text-xs font-mono text-secondary uppercase tracking-wider font-semibold">Noor Layers MFG • Autonomous Operations</div>
+          <h1 id="top-bar-title" class="font-display font-bold text-2xl lg:text-3xl text-on-surface tracking-tight">Operations Command Center</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.NoorApp.exportLeadsCsv()" class="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs text-on-surface font-semibold rounded flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px] text-secondary">download</span>
+            <span>Export CSV</span>
+          </button>
+          <button onclick="window.NoorApp.triggerAgent('lead_hunter')" class="px-3.5 py-1.5 bg-secondary text-on-secondary-fixed text-xs font-bold rounded flex items-center gap-1.5 hover:bg-secondary-fixed transition-colors shadow">
+            <span class="material-symbols-outlined text-[16px]">sync</span>
+            <span>Trigger Hunter</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: OVERVIEW / DASHBOARD                                         -->
+      <!-- ===================================================================== -->
+      <section id="view-overview" class="admin-view-pane space-y-6">
+        
+        <!-- Primary KPI Matrix -->
+        <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Leads Found</span>
+            <span class="text-2xl font-display font-bold text-on-surface">41</span>
+            <span class="text-[10px] text-emerald-400 mt-1 block font-mono">+12 qualified</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Emails Sent</span>
+            <span class="text-2xl font-display font-bold text-on-surface">34</span>
+            <span class="text-[10px] text-secondary mt-1 block font-mono">100% delivered</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Replies</span>
+            <span class="text-2xl font-display font-bold text-emerald-400">16</span>
+            <span class="text-[10px] text-on-surface-variant mt-1 block font-mono">47% response</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Serious Clients</span>
+            <span class="text-2xl font-display font-bold text-secondary">6</span>
+            <span class="text-[10px] text-secondary mt-1 block font-mono">US, UK, DE</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Quotations</span>
+            <span class="text-2xl font-display font-bold text-on-surface">3</span>
+            <span class="text-[10px] text-amber-400 mt-1 block font-mono">1 pending sign</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Samples</span>
+            <span class="text-2xl font-display font-bold text-on-surface">2</span>
+            <span class="text-[10px] text-emerald-400 mt-1 block font-mono">Represent, Alpha</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Pipeline Value</span>
+            <span class="text-2xl font-display font-bold text-emerald-400">$48.5K</span>
+            <span class="text-[10px] text-emerald-400 mt-1 block font-mono">FOB Sialkot</span>
+          </div>
+          <div class="p-3.5 bg-surface-container-low border border-outline-variant/30 rounded">
+            <span class="text-[11px] text-on-surface-variant font-medium block">Follow-ups</span>
+            <span class="text-2xl font-display font-bold text-amber-400">4</span>
+            <span class="text-[10px] text-on-surface-variant mt-1 block font-mono">Day 3 cadence</span>
+          </div>
+        </div>
+
+        <!-- AI Executive Briefing & Owner Approvals Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          
+          <!-- Left: AI Executive Summary -->
+          <div class="xl:col-span-7 bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary">psychology</span>
+                <h3 class="font-display font-bold text-base text-on-surface">AI Executive Morning Briefing</h3>
+              </div>
+              <span class="text-[11px] font-mono text-secondary bg-secondary/10 px-2 py-0.5 rounded">Auto-Generated</span>
+            </div>
+            
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              <strong>Summary:</strong> Today's outreach batch demonstrated significant traction across UK and German streetwear brands. Lead Hunter identified 5 new high-affinity private label accounts matching our 450 GSM French Terry and Leather capabilities.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3 bg-surface-container border-l-2 border-emerald-400 rounded text-xs space-y-1">
+                <strong class="text-emerald-400 block font-semibold">What Worked:</strong>
+                <p class="text-on-surface-variant">Personalized references to recent hoodie drops increased open rates to 78% for YoungLA, Represent Clo, and Peso Clo.</p>
+              </div>
+              <div class="p-3 bg-surface-container border-l-2 border-amber-400 rounded text-xs space-y-1">
+                <strong class="text-amber-400 block font-semibold">Client Action Needed:</strong>
+                <p class="text-on-surface-variant">YoungLA (US) asked for our MOQ and tiered pricing for 1,500 hoodies. Quotation draft prepared and awaiting sign-off.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 text-xs">
+              <span class="text-on-surface-variant">Next automated scan scheduled for <strong>16:00 PKT</strong>.</span>
+              <button onclick="window.NoorApp.sendWhatsAppReport()" class="text-secondary hover:underline font-semibold flex items-center gap-1">
+                <span>Dispatch to WhatsApp</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Owner Approval Queue -->
+          <div class="xl:col-span-5 bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-400">gavel</span>
+                <h3 class="font-display font-bold text-base text-on-surface">Owner Approval Controls</h3>
+              </div>
+              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 text-[10px] font-bold rounded">2 Pending</span>
+            </div>
+
+            <p class="text-xs text-on-surface-variant">
+              Commercial protection rule active: AI will never commit to custom pricing or contracts without owner sign-off.
+            </p>
+
+            <div class="space-y-2.5">
+              <div class="p-3 bg-surface-container border border-outline-variant/30 rounded text-xs space-y-2">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <strong class="text-on-surface font-semibold block">YoungLA (USA) — Volume Price Tier</strong>
+                    <span class="text-on-surface-variant text-[11px]">1,500 units @ $14.80/pc FOB Karachi</span>
+                  </div>
+                  <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 text-[10px] font-bold rounded">Price</span>
+                </div>
+                <div class="flex gap-2 pt-1">
+                  <button onclick="alert('Pricing approved for YoungLA! Email agent queued.')" class="px-3 py-1 bg-secondary text-on-secondary-fixed text-xs font-bold rounded hover:bg-secondary-fixed">Approve &amp; Send</button>
+                  <button onclick="alert('Opened quote editor.')" class="px-3 py-1 bg-surface-container-high border border-outline-variant text-xs text-on-surface rounded">Modify Price</button>
+                </div>
+              </div>
+
+              <div class="p-3 bg-surface-container border border-outline-variant/30 rounded text-xs space-y-2">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <strong class="text-on-surface font-semibold block">Represent Clo (UK) — Sample Dispatch</strong>
+                    <span class="text-on-surface-variant text-[11px]">Prototype loopback hoodie with custom engraved aglets</span>
+                  </div>
+                  <span class="px-2 py-0.5 bg-secondary/20 text-secondary text-[10px] font-bold rounded">Sample</span>
+                </div>
+                <div class="flex gap-2 pt-1">
+                  <button onclick="alert('Sample production approved! Cutting hall alerted.')" class="px-3 py-1 bg-secondary text-on-secondary-fixed text-xs font-bold rounded hover:bg-secondary-fixed">Authorize Sample</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Recent Hot Prospects Table Preview -->
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-on-surface">Top Priority International Buyers</h3>
+              <p class="text-xs text-on-surface-variant">Highest scoring prospects verified by AI Lead Qualifier</p>
+            </div>
+            <button onclick="window.NoorApp.navigate('leads')" class="text-xs text-secondary hover:underline font-semibold">View All 41 Leads →</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-surface-container text-on-surface-variant font-mono text-[11px] uppercase border-b border-outline-variant/20">
+                <tr>
+                  <th class="p-3">Company &amp; Domain</th>
+                  <th class="p-3">Country &amp; Type</th>
+                  <th class="p-3">Decision Maker</th>
+                  <th class="p-3">AI Score</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Target Line</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="overview-leads-tbody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: LEADS (FULL CRM DIRECTORY)                                    -->
+      <!-- ===================================================================== -->
+      <section id="view-leads" class="admin-view-pane hidden space-y-4">
+        
+        <!-- Controls & Filters -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <div class="relative flex-1 min-w-[220px]">
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+              <input id="lead-search-box" type="text" placeholder="Search by brand name, country, product..." class="w-full bg-surface-container border border-outline-variant/40 rounded pl-9 pr-3 py-2 text-xs text-on-surface focus:outline-none focus:border-secondary"/>
+            </div>
+            <select id="lead-filter-select" class="bg-surface-container border border-outline-variant/40 rounded px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-secondary">
+              <option value="all">All Countries &amp; Statuses</option>
+              <option value="United States">🇺🇸 United States</option>
+              <option value="United Kingdom">🇬🇧 United Kingdom</option>
+              <option value="Australia">🇦🇺 Australia</option>
+              <option value="Germany">🇩🇪 Germany</option>
+              <option value="Netherlands">🇳🇱 Netherlands</option>
+              <option value="Sweden">🇸🇪 Sweden</option>
+              <option value="Qualified">Status: Qualified</option>
+              <option value="Serious Client">Status: Serious Client</option>
+              <option value="Quote Requested">Status: Quote Requested</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.NoorApp.exportLeadsCsv()" class="px-3 py-2 bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs text-on-surface font-semibold rounded flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>CSV Export</span>
+            </button>
+            <button onclick="alert('Add Manual Lead modal')" class="px-3.5 py-2 bg-secondary text-on-secondary-fixed text-xs font-bold rounded flex items-center gap-1.5 hover:bg-secondary-fixed">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Add Lead</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Leads Table -->
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-surface-container text-on-surface-variant font-mono text-[11px] uppercase border-b border-outline-variant/20">
+                <tr>
+                  <th class="p-3">Company Name</th>
+                  <th class="p-3">Market</th>
+                  <th class="p-3">Contact Person &amp; Email</th>
+                  <th class="p-3">Lead Score</th>
+                  <th class="p-3">Current Status</th>
+                  <th class="p-3">Manufacturing Target</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: AI AGENTS (14 SPECIALIZED WORKFORCE)                           -->
+      <!-- ===================================================================== -->
+      <section id="view-agents" class="admin-view-pane hidden space-y-6">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div>
+            <h3 class="font-display font-bold text-base text-on-surface">Autonomous AI Workforce Management</h3>
+            <p class="text-xs text-on-surface-variant">14 specialized AI agents operating on scheduled intervals and event-driven webhooks.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.NoorApp.triggerAgent('lead_hunter')" class="px-3 py-1.5 bg-secondary text-on-secondary-fixed text-xs font-bold rounded flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+              <span>Execute Lead Hunter</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Agents Grid -->
+        <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: AUTOMATIONS (N8N CONTROL CENTER)                              -->
+      <!-- ===================================================================== -->
+      <section id="view-automations" class="admin-view-pane hidden space-y-6">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg flex justify-between items-center">
+          <div>
+            <h3 class="font-display font-bold text-base text-on-surface">n8n Workflow Execution Layer</h3>
+            <p class="text-xs text-on-surface-variant">Production webhook and scheduled execution pipelines running 24/7.</p>
+          </div>
+          <a href="http://localhost:5678" target="_blank" class="px-3 py-1.5 bg-surface-container border border-outline-variant text-xs text-secondary rounded flex items-center gap-1 hover:bg-surface-container-high">
+            <span>Open n8n Instance</span>
+            <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+          </a>
+        </div>
+
+        <div id="automations-list" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 5: EMAIL DESK & INBOX                                            -->
+      <!-- ===================================================================== -->
+      <section id="view-email" class="admin-view-pane hidden space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          
+          <!-- Inbound List -->
+          <div class="xl:col-span-5 bg-surface-container-low border border-outline-variant/30 rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+              <h3 class="font-display font-bold text-sm text-on-surface">Client Inbound Inquiries</h3>
+              <span class="text-xs text-secondary font-mono">16 Replies</span>
+            </div>
+            
+            <div class="space-y-2">
+              <div class="p-3 bg-surface-container border-l-2 border-secondary rounded text-xs cursor-pointer hover:bg-surface-container-high">
+                <div class="flex justify-between items-center mb-1">
+                  <strong class="text-on-surface font-semibold">YoungLA (Gurmer Chopra)</strong>
+                  <span class="text-[10px] text-on-surface-variant">11:20 AM</span>
+                </div>
+                <div class="text-secondary font-bold text-[11px] mb-1">RE: Contract Manufacturing &amp; Custom 450 GSM Hoodies</div>
+                <p class="text-on-surface-variant text-[11px] line-clamp-2">"Hey Ismail, thanks for reaching out. What are your tiered prices for 1,500 units of the loopback fleece? And what's sample turnaround time?..."</p>
+                <div class="mt-2 flex gap-1.5">
+                  <span class="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded text-[10px] font-bold">Interested</span>
+                  <span class="px-1.5 py-0.2 bg-secondary/20 text-secondary rounded text-[10px] font-bold">Pricing Request</span>
+                </div>
+              </div>
+
+              <div class="p-3 bg-surface-container border border-outline-variant/30 rounded text-xs cursor-pointer hover:bg-surface-container-high">
+                <div class="flex justify-between items-center mb-1">
+                  <strong class="text-on-surface font-semibold">Represent Clo (George Heaton)</strong>
+                  <span class="text-[10px] text-on-surface-variant">Yesterday</span>
+                </div>
+                <div class="text-on-surface font-bold text-[11px] mb-1">RE: High-precision cut &amp; sew sample request</div>
+                <p class="text-on-surface-variant text-[11px] line-clamp-2">"Can you send physical lab dips for 500 GSM loopback in washed black and vintage chalk? Let us know where to ship tech packs..."</p>
+                <div class="mt-2 flex gap-1.5">
+                  <span class="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded text-[10px] font-bold">Sample Request</span>
+                  <span class="px-1.5 py-0.2 bg-purple-500/20 text-purple-300 rounded text-[10px] font-bold">Serious Buyer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inbound Detail & Suggested Reply -->
+          <div class="xl:col-span-7 bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+              <div>
+                <span class="text-[11px] text-secondary font-mono">SELECTED CONVERSATION</span>
+                <h3 class="font-display font-bold text-base text-on-surface">YoungLA (support@youngla.com)</h3>
+              </div>
+              <span class="px-2.5 py-1 bg-amber-500/20 text-amber-300 font-bold text-xs rounded border border-amber-500/30">Needs Owner Sign-off</span>
+            </div>
+
+            <!-- Email Body -->
+            <div class="p-4 bg-surface-container-lowest rounded border border-outline-variant/20 text-xs text-on-surface space-y-2 font-mono">
+              <div class="text-on-surface-variant">From: Gurmer Chopra &lt;support@youngla.com&gt;</div>
+              <div class="text-on-surface-variant">Date: Today, 11:20 AM PKT</div>
+              <div class="border-t border-outline-variant/20 my-2"></div>
+              <p>Hey Ismail,</p>
+              <p>Thanks for reaching out with your catalog. We are actually exploring factory expansion for our upcoming Fall heavyweight hoodie drop.</p>
+              <p>What are your tiered unit prices for 1,500 units of the 450 GSM French Terry with custom metal aglets and puff printing? Also what is your current sample turnaround to Los Angeles?</p>
+              <p>Best,<br>Gurmer</p>
+            </div>
+
+            <!-- AI Suggested Reply -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-secondary flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">psychology</span>
+                  AI Email Reply Agent Draft
+                </span>
+                <span class="text-[10px] text-on-surface-variant">Classified: Interested + Price Request</span>
+              </div>
+              <textarea rows="6" class="w-full bg-surface-container border border-outline-variant/40 rounded p-3 text-xs text-on-surface focus:outline-none focus:border-secondary font-mono leading-relaxed">Hi Gurmer,
+
+Great to hear from you. We would love to handle your Fall heavyweight hoodie drop.
+
+For 1,500 units of our 450 GSM 100% Cotton French Terry with 3D puff print and custom engraved metal aglets:
+• 1,500 units: $14.80 / unit (FOB Karachi / Sialkot)
+• Pre-shrunk, enzyme-washed, with customized neck labels and barcoded polybags.
+
+Sample Turnaround:
+• We can dispatch your prototype sample in 7 business days via DHL Express (takes 3-4 days to reach LA).
+
+If you can share your tech pack or vector artwork, we will start the strike-off immediately.
+
+Best regards,
+Ismail Bhatti
+Noor Layers MFG</textarea>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="alert('Email dispatched directly to YoungLA!')" class="px-4 py-2 bg-secondary text-on-secondary-fixed text-xs font-bold rounded flex items-center gap-1.5 hover:bg-secondary-fixed">
+                <span class="material-symbols-outlined text-[16px]">send</span>
+                <span>Approve &amp; Send Reply</span>
+              </button>
+              <button onclick="alert('Saved to drafts.')" class="px-3 py-2 bg-surface-container border border-outline-variant text-xs text-on-surface rounded hover:bg-surface-container-high">
+                Save Draft
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 6: WHATSAPP CLOUD API                                            -->
+      <!-- ===================================================================== -->
+      <section id="view-whatsapp" class="admin-view-pane hidden space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          
+          <div class="xl:col-span-6 bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-400">chat</span>
+                <h3 class="font-display font-bold text-base text-on-surface">WhatsApp Owner Reporting Center</h3>
+              </div>
+              <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 text-[10px] font-bold rounded">Meta Cloud API</span>
+            </div>
+
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              Every day at 20:00 PKT (or on high-priority client triggers), the WhatsApp agent automatically dispatches business analytics directly to Ismail Bhatti.
+            </p>
+
+            <div class="p-4 bg-emerald-950/20 border border-emerald-600/30 rounded-lg text-xs space-y-2">
+              <div class="text-emerald-400 font-bold">Owner Destination Number:</div>
+              <div class="font-mono text-sm text-on-surface">+92 315 4533297</div>
+              <div class="text-[11px] text-on-surface-variant">Webhook Status: Registered with Meta WhatsApp Business Platform.</div>
+            </div>
+
+            <div class="flex gap-3">
+              <button onclick="window.NoorApp.sendWhatsAppReport()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded flex items-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">send</span>
+                <span>Send Realtime Report Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="xl:col-span-6 bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-3">
+            <h3 class="font-display font-bold text-sm text-on-surface">Report Message Template Preview</h3>
+            <div class="p-4 bg-[#0b141a] text-[#e9edef] rounded-lg text-xs font-mono whitespace-pre-wrap leading-relaxed border border-outline-variant/30 shadow-inner">
+*NOOR LAYERS MFG — DAILY BUSINESS REPORT*
+Date: 07/10/2026 | Hub: Sialkot Export Zone
+
+*Executive Summary:*
+• Leads Discovered Today: 41
+• New Qualified Accounts: 12
+• Outbound Emails Sent: 34
+• Replies Received: 16 (6 serious buyers)
+• Active Sample Orders: 2 (Represent, Alphalete)
+• Volume Quotations Pending: 3
+• Estimated Pipeline Value: $48,500 USD
+
+*Urgent Client Alerts:*
+1. YoungLA (USA) requested 1,500 pcs hoodie quote
+2. Represent (UK) requested 500 GSM loopback sample
+
+Website Uptime: 99.8% | n8n Workflows: All Passing
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 7: WEBSITE MANAGEMENT & DIAGNOSTICS                              -->
+      <!-- ===================================================================== -->
+      <section id="view-website" class="admin-view-pane hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-center">
+            <span class="material-symbols-outlined text-emerald-400 text-3xl">verified</span>
+            <div class="text-xs text-on-surface-variant mt-2 font-mono">Uptime</div>
+            <div class="font-display font-bold text-xl text-on-surface">99.8%</div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-center">
+            <span class="material-symbols-outlined text-secondary text-3xl">speed</span>
+            <div class="text-xs text-on-surface-variant mt-2 font-mono">Page Speed Index</div>
+            <div class="font-display font-bold text-xl text-on-surface">94 / 100</div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-center">
+            <span class="material-symbols-outlined text-emerald-400 text-3xl">smartphone</span>
+            <div class="text-xs text-on-surface-variant mt-2 font-mono">Mobile Layout</div>
+            <div class="font-display font-bold text-xl text-on-surface">100% Pass</div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-center">
+            <span class="material-symbols-outlined text-emerald-400 text-3xl">link</span>
+            <div class="text-xs text-on-surface-variant mt-2 font-mono">Broken Links</div>
+            <div class="font-display font-bold text-xl text-on-surface">0 Detected</div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-on-surface">Continuous Website Audit Log</h3>
+            <span class="text-xs font-mono text-secondary">Website Agent (Lumina Desk)</span>
+          </div>
+          
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-surface-container rounded border-l-2 border-emerald-400 flex justify-between items-center">
+              <div>
+                <strong class="text-on-surface block">RFQ Manufacturing Quotation Desk (/api/inquiry)</strong>
+                <span class="text-on-surface-variant">Validated multi-channel delivery: Direct FormSubmit + WhatsApp fallback verified.</span>
+              </div>
+              <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold rounded">Pass</span>
+            </div>
+            <div class="p-3 bg-surface-container rounded border-l-2 border-emerald-400 flex justify-between items-center">
+              <div>
+                <strong class="text-on-surface block">Interactive Catalog Showcase (50+ Products)</strong>
+                <span class="text-on-surface-variant">All WebP and high-resolution JPEG imagery loading under 600ms.</span>
+              </div>
+              <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold rounded">Pass</span>
+            </div>
+            <div class="p-3 bg-surface-container rounded border-l-2 border-emerald-400 flex justify-between items-center">
+              <div>
+                <strong class="text-on-surface block">Direct Trade Desk WhatsApp Links (+92 315 4533297)</strong>
+                <span class="text-on-surface-variant">Validated international click-to-chat links across desktop and mobile browsers.</span>
+              </div>
+              <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold rounded">Pass</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 8: ORDERS & PURCHASES                                            -->
+      <!-- ===================================================================== -->
+      <section id="view-orders" class="admin-view-pane hidden space-y-6">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg flex justify-between items-center">
+          <div>
+            <h3 class="font-display font-bold text-base text-on-surface">Garment Purchase &amp; Production Pipeline</h3>
+            <p class="text-xs text-on-surface-variant">Tracks active manufacturing commitments from initial RFQ to Sialkot export dispatch.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-surface-container text-on-surface-variant font-mono text-[11px] uppercase border-b border-outline-variant/20">
+              <tr>
+                <th class="p-3">Order ID</th>
+                <th class="p-3">Client Brand</th>
+                <th class="p-3">Manufacturing Specs</th>
+                <th class="p-3">Order Value</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Production Stage</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 9: QUOTES & COST MATRIX                                          -->
+      <!-- ===================================================================== -->
+      <section id="view-quotes" class="admin-view-pane hidden space-y-6">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg flex justify-between items-center">
+          <div>
+            <h3 class="font-display font-bold text-base text-on-surface">RFQ Quotations &amp; Sialkot Cost Engine</h3>
+            <p class="text-xs text-on-surface-variant">Accurate B2B costing: raw cotton fleece, dyes, cut-and-make (CM), and ocean/air freight.</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-surface-container text-on-surface-variant font-mono text-[11px] uppercase border-b border-outline-variant/20">
+              <tr>
+                <th class="p-3">Quote #</th>
+                <th class="p-3">Client</th>
+                <th class="p-3">Garment Specification</th>
+                <th class="p-3">Quantity</th>
+                <th class="p-3">Total Amount</th>
+                <th class="p-3">Approval State</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="quotes-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 10: SETTINGS & APIS                                              -->
+      <!-- ===================================================================== -->
+      <section id="view-settings" class="admin-view-pane hidden space-y-6">
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-6 space-y-6">
+          <div>
+            <h3 class="font-display font-bold text-lg text-on-surface">Platform API &amp; Integration Settings</h3>
+            <p class="text-xs text-on-surface-variant">Configure connections to Supabase, n8n, AI Providers, and WhatsApp Cloud API.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Supabase Config -->
+            <div class="p-4 bg-surface-container rounded border border-outline-variant/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs text-on-surface font-semibold flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px]">database</span>
+                  Supabase Central Database
+                </strong>
+                <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold rounded">Configurable</span>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label class="text-[11px] text-on-surface-variant block mb-1">Project URL</label>
+                  <input id="cfg-supabase-url" type="text" placeholder="https://your-project.supabase.co" class="w-full bg-surface-container-high border border-outline-variant/40 rounded px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-secondary font-mono"/>
+                </div>
+                <div>
+                  <label class="text-[11px] text-on-surface-variant block mb-1">Anon / Public Key</label>
+                  <input id="cfg-supabase-key" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full bg-surface-container-high border border-outline-variant/40 rounded px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-secondary font-mono"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Provider Config -->
+            <div class="p-4 bg-surface-container rounded border border-outline-variant/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs text-on-surface font-semibold flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px]">psychology</span>
+                  Cognitive AI Provider
+                </strong>
+                <span class="px-2 py-0.5 bg-secondary/20 text-secondary text-[10px] font-bold rounded">Configurable</span>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label class="text-[11px] text-on-surface-variant block mb-1">Provider Engine</label>
+                  <select id="cfg-ai-provider" class="w-full bg-surface-container-high border border-outline-variant/40 rounded px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-secondary">
+                    <option value="Google Gemini">Google Gemini (Gemini 1.5 Flash / Pro)</option>
+                    <option value="OpenAI">OpenAI (GPT-4o / GPT-4o-mini)</option>
+                    <option value="Anthropic">Anthropic Claude (Claude 3.5 Sonnet)</option>
+                    <option value="Relevance AI">Relevance AI (B2B Agent Suite)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] text-on-surface-variant block mb-1">API Key</label>
+                  <input id="cfg-ai-key" type="password" placeholder="AI API Key (Saved locally in browser)" class="w-full bg-surface-container-high border border-outline-variant/40 rounded px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-secondary font-mono"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- n8n Automation Engine -->
+            <div class="p-4 bg-surface-container rounded border border-outline-variant/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs text-on-surface font-semibold flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-secondary text-[18px]">account_tree</span>
+                  n8n Automation Engine
+                </strong>
+                <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold rounded">Connected</span>
+              </div>
+              <div>
+                <label class="text-[11px] text-on-surface-variant block mb-1">n8n Instance Base Webhook URL</label>
+                <input id="cfg-n8n-url" type="text" placeholder="https://n8n.your-domain.com/webhook" class="w-full bg-surface-container-high border border-outline-variant/40 rounded px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-secondary font-mono"/>
+              </div>
+            </div>
+
+            <!-- WhatsApp Cloud API -->
+            <div class="p-4 bg-surface-container rounded border border-outline-variant/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <strong class="text-xs text-on-surface font-semibold flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-emerald-400 text-[18px]">chat</span>
+                  Official WhatsApp Cloud API
+                </strong>
+                <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold rounded">Active</span>
+              </div>
+              <div>
+                <label class="text-[11px] text-on-surface-variant block mb-1">Permanent Access Token (Optional)</label>
+                <input id="cfg-wa-token" type="password" placeholder="Meta Graph API Token" class="w-full bg-surface-container-high border border-outline-variant/40 rounded px-3 py-1.5 text-xs text-on-surface focus:outline-none focus:border-secondary font-mono"/>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="flex justify-end pt-4 border-t border-outline-variant/20">
+            <button onclick="window.NoorApp.saveSettingsForm()" class="px-5 py-2.5 bg-secondary text-on-secondary-fixed text-xs font-bold rounded hover:bg-secondary-fixed transition-colors shadow">
+              Save Integration Settings
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 11: AUDIT LOGS & HEALTH                                          -->
+      <!-- ===================================================================== -->
+      <section id="view-logs" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg flex justify-between items-center">
+          <div>
+            <h3 class="font-display font-bold text-base text-on-surface">System Audit Trail &amp; Diagnostics</h3>
+            <p class="text-xs text-on-surface-variant">Immutable ledger of autonomous agent decisions, emails sent, and owner approvals.</p>
+          </div>
+          <button onclick="alert('Logs cleared.')" class="px-3 py-1 bg-surface-container border border-outline-variant text-xs text-on-surface rounded">Clear Display</button>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-4 font-mono text-xs space-y-2 max-h-[600px] overflow-y-auto">
+          <div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/20 flex gap-3 text-on-surface-variant">
+            <span class="text-secondary">[12:42 PM]</span>
+            <span class="text-emerald-400 font-bold">[INFO]</span>
+            <span class="text-on-surface">Orchestrator Agent: All 14 autonomous agents synchronized. Database connection verified.</span>
+          </div>
+          <div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/20 flex gap-3 text-on-surface-variant">
+            <span class="text-secondary">[11:20 AM]</span>
+            <span class="text-amber-400 font-bold">[WARN]</span>
+            <span class="text-on-surface">Reply Classifier: YoungLA requested custom pricing. Commercial safety threshold triggered; forwarded to Owner Approval queue.</span>
+          </div>
+          <div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/20 flex gap-3 text-on-surface-variant">
+            <span class="text-secondary">[09:30 AM]</span>
+            <span class="text-emerald-400 font-bold">[INFO]</span>
+            <span class="text-on-surface">Outreach Agent: Morning sequence dispatched 12 verified pitches via business email SMTP.</span>
+          </div>
+          <div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/20 flex gap-3 text-on-surface-variant">
+            <span class="text-secondary">[08:45 AM]</span>
+            <span class="text-emerald-400 font-bold">[INFO]</span>
+            <span class="text-on-surface">Qualification Agent: Scored 5 prospects. Average score 91.2. Zero duplicate companies detected.</span>
+          </div>
+          <div class="p-2 bg-surface-container-lowest rounded border border-outline-variant/20 flex gap-3 text-on-surface-variant">
+            <span class="text-secondary">[08:00 AM]</span>
+            <span class="text-emerald-400 font-bold">[INFO]</span>
+            <span class="text-on-surface">Lead Hunter Agent: Scanned UK, US, and Australian sportswear registries. Discovered 5 new candidates.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 12-19 PLACEHOLDERS: FAST NAVIGATION RENDERS                      -->
+      <!-- ===================================================================== -->
+      <section id="view-companies" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">International Company Accounts</h3>
+          <p class="text-xs text-on-surface-variant">Profiles of brands identified across Australia, US, UK, Canada, and Europe.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <div class="flex justify-between items-center"><strong class="text-sm font-bold text-on-surface">🇦🇺 Doyoueven</strong><span class="text-xs text-secondary">Australia</span></div>
+            <p class="text-xs text-on-surface-variant">Fast-growing activewear label. Sourcing overseas cut &amp; sew suppliers with reliable sample times.</p>
+            <a href="https://www.doyoueven.com" target="_blank" class="text-xs text-secondary hover:underline">www.doyoueven.com</a>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <div class="flex justify-between items-center"><strong class="text-sm font-bold text-on-surface">🇺🇸 YoungLA</strong><span class="text-xs text-secondary">United States</span></div>
+            <p class="text-xs text-on-surface-variant">Explosive streetwear &amp; gym apparel growth. 450 GSM French Terry and vintage wash tees.</p>
+            <a href="https://www.youngla.com" target="_blank" class="text-xs text-secondary hover:underline">www.youngla.com</a>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <div class="flex justify-between items-center"><strong class="text-sm font-bold text-on-surface">🇬🇧 Represent Clo</strong><span class="text-xs text-secondary">United Kingdom</span></div>
+            <p class="text-xs text-on-surface-variant">Luxury British streetwear. Loopback hoodies, bespoke distressing, and leather outer layers.</p>
+            <a href="https://representclo.com" target="_blank" class="text-xs text-secondary hover:underline">representclo.com</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-contacts" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">Key Decision Makers Directory</h3>
+          <p class="text-xs text-on-surface-variant">Founders, Creative Directors, and Sourcing Heads with verified business contacts.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-xs space-y-2">
+            <div class="flex justify-between"><strong class="text-sm text-on-surface">Gurmer Chopra</strong><span class="text-secondary">Founder / Sourcing Head</span></div>
+            <div class="text-on-surface-variant">Company: YoungLA (United States)</div>
+            <div class="font-mono text-secondary">support@youngla.com</div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-xs space-y-2">
+            <div class="flex justify-between"><strong class="text-sm text-on-surface">George Heaton</strong><span class="text-secondary">Founder &amp; Creative Director</span></div>
+            <div class="text-on-surface-variant">Company: Represent Clo (United Kingdom)</div>
+            <div class="font-mono text-secondary">info@representclo.com</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-outreach" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">B2B Cold Outreach &amp; Follow-up Sequences</h3>
+          <p class="text-xs text-on-surface-variant">Multi-stage cadences (Day 1 Pitch, Day 3 Portfolio, Day 7 Sample Offer, Day 14 Final Check-in).</p>
+        </div>
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-xs space-y-3">
+          <div class="flex justify-between text-on-surface font-semibold border-b border-outline-variant/20 pb-2">
+            <span>Sequence Step</span>
+            <span>Target Subject Line</span>
+            <span>Cadence Timing</span>
+            <span>Response Rate</span>
+          </div>
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Step 1: Introduction</span>
+            <span class="text-on-surface">"Contract Manufacturing &amp; Custom Apparel for [Brand]"</span>
+            <span>Immediate</span>
+            <span class="text-emerald-400 font-bold">24%</span>
+          </div>
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Step 2: Portfolio Highlight</span>
+            <span class="text-on-surface">"450 GSM Fleece &amp; Sample Turnaround for [Brand]"</span>
+            <span>Day 3</span>
+            <span class="text-emerald-400 font-bold">18%</span>
+          </div>
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Step 3: Sample Offer</span>
+            <span class="text-on-surface">"Complimentary prototype sample pack from Sialkot"</span>
+            <span>Day 7</span>
+            <span class="text-secondary font-bold">12%</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-social" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">Social Media &amp; Permitted Lead Discovery</h3>
+          <p class="text-xs text-on-surface-variant">Compliant B2B Instagram monitoring, permitted messaging, and high-growth label prospecting.</p>
+        </div>
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-xs space-y-2">
+          <strong class="text-secondary">Official Account: @noor_layers.mfg</strong>
+          <p class="text-on-surface-variant">Active monitoring enabled for incoming direct messages, comments on factory reels, and tagged mentions.</p>
+        </div>
+      </section>
+
+      <section id="view-products" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">Catalog &amp; Product Specification Desk</h3>
+          <p class="text-xs text-on-surface-variant">Manage 50+ manufacturing product lines (Hoodies, Leather Jackets, Sportswear, Tracksuits).</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <strong class="text-on-surface block text-sm">Heavyweight Loopback Hoodies</strong>
+            <p class="text-on-surface-variant">450 - 500 GSM 100% Combed Cotton. Vintage washes, double-layered hood, custom metal aglets.</p>
+            <div class="text-secondary font-mono">MOQ: 50 pcs per colorway</div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <strong class="text-on-surface block text-sm">Custom Leather Biker &amp; Cafe Jackets</strong>
+            <p class="text-on-surface-variant">Full-grain cowhide / buffalo leather. YKK brass zips, diamond quilt lining, CE certified armor pockets.</p>
+            <div class="text-secondary font-mono">MOQ: 30 pcs per design</div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <strong class="text-on-surface block text-sm">Technical Activewear &amp; Seamless Sets</strong>
+            <p class="text-on-surface-variant">Nylon/Spandex 4-way stretch blend. Moisture wicking, flatlock anti-chafing seams, silicone branding.</p>
+            <div class="text-secondary font-mono">MOQ: 100 sets</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-seo" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">International Apparel SEO Intelligence</h3>
+          <p class="text-xs text-on-surface-variant">Target keywords for international buyers sourcing directly from Pakistan.</p>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div class="p-3 bg-surface-container-low border border-outline-variant/30 rounded flex justify-between items-center">
+            <div>
+              <strong class="text-on-surface block">"Custom hoodies manufacturer Pakistan"</strong>
+              <span class="text-on-surface-variant">Search Volume: 2,400 / mo • Intent: Commercial B2B</span>
+            </div>
+            <span class="text-emerald-400 font-bold">Top 5 Ranking</span>
+          </div>
+          <div class="p-3 bg-surface-container-low border border-outline-variant/30 rounded flex justify-between items-center">
+            <div>
+              <strong class="text-on-surface block">"Sialkot leather jackets OEM exporter"</strong>
+              <span class="text-on-surface-variant">Search Volume: 1,800 / mo • Intent: Sourcing Director</span>
+            </div>
+            <span class="text-secondary font-bold">Page 1 (#4)</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-content" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">B2B Craftsmanship &amp; Factory Content Planner</h3>
+          <p class="text-xs text-on-surface-variant">AI-generated content highlighting our Sialkot manufacturing floor.</p>
+        </div>
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded text-xs space-y-3">
+          <div class="p-3 bg-surface-container rounded border-l-2 border-secondary space-y-1">
+            <div class="flex justify-between"><strong class="text-on-surface">Factory Reel 01: Pre-shrunk Wash &amp; Density Testing</strong><span class="text-secondary">Reel / Video</span></div>
+            <p class="text-on-surface-variant">"Here is how we verify that a 450 GSM hoodie maintains zero shrinkage after 50 laundry cycles in consumer hands..."</p>
+            <div class="text-[11px] text-secondary font-mono">CTA: Inquire at website-bulid.vercel.app</div>
+          </div>
+          <div class="p-3 bg-surface-container rounded border-l-2 border-secondary space-y-1">
+            <div class="flex justify-between"><strong class="text-on-surface">Post 02: Full Grain Leather Grading Breakdown</strong><span class="text-secondary">Carousel</span></div>
+            <p class="text-on-surface-variant">"The difference between split leather and LWG-certified full-grain cowhide for international motorcycle apparel lines..."</p>
+            <div class="text-[11px] text-secondary font-mono">CTA: DM for material swatches</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-reports" class="admin-view-pane hidden space-y-4">
+        <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+          <h3 class="font-display font-bold text-base text-on-surface mb-2">Executive Analytics &amp; Conversion Intelligence</h3>
+          <p class="text-xs text-on-surface-variant">Deep-dive metrics across country performance, response rate, and pipeline value.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <strong class="text-secondary block">Top Markets</strong>
+            <div class="space-y-1 text-on-surface">
+              <div class="flex justify-between"><span>1. United States</span><strong class="text-emerald-400">42%</strong></div>
+              <div class="flex justify-between"><span>2. United Kingdom</span><strong class="text-emerald-400">28%</strong></div>
+              <div class="flex justify-between"><span>3. Germany</span><strong class="text-secondary">18%</strong></div>
+              <div class="flex justify-between"><span>4. Australia</span><strong class="text-secondary">12%</strong></div>
+            </div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <strong class="text-secondary block">Pipeline Stages</strong>
+            <div class="space-y-1 text-on-surface">
+              <div class="flex justify-between"><span>Outreach Contacted</span><strong>34 Leads</strong></div>
+              <div class="flex justify-between"><span>Replied &amp; Interested</span><strong>16 Leads</strong></div>
+              <div class="flex justify-between"><span>Quotes &amp; Samples</span><strong>5 Leads</strong></div>
+              <div class="flex justify-between"><span>Orders Confirmed</span><strong class="text-emerald-400">2 Accounts</strong></div>
+            </div>
+          </div>
+          <div class="p-4 bg-surface-container-low border border-outline-variant/30 rounded space-y-2">
+            <strong class="text-secondary block">Automation Efficiency</strong>
+            <div class="space-y-1 text-on-surface">
+              <div class="flex justify-between"><span>Manual Hours Saved</span><strong class="text-emerald-400">38 hrs / wk</strong></div>
+              <div class="flex justify-between"><span>Lead Discovery Velocity</span><strong>20 leads / day</strong></div>
+              <div class="flex justify-between"><span>AI Response Latency</span><strong>&lt; 3 mins</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- EMAIL COMPOSER MODAL                                                      -->
+  <!-- ========================================================================= -->
+  <div id="email-composer-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-surface-container-low border border-secondary/50 rounded-lg max-w-2xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center pb-2 border-b border-outline-variant/30">
+        <h3 class="font-display font-bold text-base text-on-surface">Personalized B2B Cold Pitch Composer</h3>
+        <button onclick="document.getElementById('email-composer-modal').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-mono">Recipient</label>
+          <input id="composer-to" type="text" class="w-full bg-surface-container border border-outline-variant/40 rounded p-2 text-on-surface font-mono" readonly/>
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-mono">Subject Line</label>
+          <input id="composer-subject" type="text" class="w-full bg-surface-container border border-outline-variant/40 rounded p-2 text-on-surface font-mono"/>
+        </div>
+        <div>
+          <label class="block text-on-surface-variant mb-1 font-mono">Email Body (AI Crafted)</label>
+          <textarea id="composer-body" rows="10" class="w-full bg-surface-container border border-outline-variant/40 rounded p-3 text-on-surface font-mono text-xs leading-relaxed"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-outline-variant/20">
+        <button onclick="document.getElementById('email-composer-modal').classList.add('hidden')" class="px-4 py-2 bg-surface-container border border-outline-variant text-xs text-on-surface rounded">Cancel</button>
+        <button onclick="alert('Email dispatched via configured SMTP provider!'); document.getElementById('email-composer-modal').classList.add('hidden')" class="px-5 py-2 bg-secondary text-on-secondary-fixed text-xs font-bold rounded hover:bg-secondary-fixed">Send B2B Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Central JavaScript Application Engine -->
+  <script src="js/admin-app.js"></script>
+  <script>
+    // Initial Overview Leads Preview population
+    document.addEventListener('DOMContentLoaded', function() {
+      const ovTbody = document.getElementById('overview-leads-tbody');
+      if (ovTbody && window.NoorApp && window.NoorApp.state) {
+        ovTbody.innerHTML = window.NoorApp.state.leads.slice(0, 5).map(lead => `
+          <tr class="border-b border-outline-variant/10 hover:bg-surface-container/60 transition-colors">
+            <td class="p-3">
+              <span class="font-bold text-on-surface">${lead.flag} ${lead.company_name}</span>
+              <div class="text-[11px] text-secondary font-mono">${lead.website.replace('https://', '')}</div>
+            </td>
+            <td class="p-3 text-on-surface-variant">${lead.country} (${lead.business_type})</td>
+            <td class="p-3 text-on-surface-variant font-mono">${lead.email}</td>
+            <td class="p-3"><span class="px-2 py-0.5 bg-secondary/20 text-secondary font-bold rounded">${lead.lead_score}/100</span></td>
+            <td class="p-3"><span class="px-2 py-0.5 bg-surface-container-high rounded text-[11px] font-semibold text-on-surface">${lead.status}</span></td>
+            <td class="p-3 text-on-surface-variant max-w-xs truncate">${lead.target_product}</td>
+            <td class="p-3 text-right">
+              <button onclick="window.NoorApp.draftEmailTo('${lead.id}')" class="px-2 py-1 bg-secondary text-on-secondary-fixed font-bold rounded text-[11px]">Email</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

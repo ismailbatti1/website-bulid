@@ -280,6 +280,61 @@ export default async function handler(req, res) {
       }
     }
 
+    // Strategy 4: Supabase Central Database Sync
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY;
+    if (supabaseUrl && supabaseKey) {
+      try {
+        await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/leads`, {
+          method: 'POST',
+          headers: {
+            'apikey': supabaseKey,
+            'Authorization': `Bearer ${supabaseKey}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            title: `Website RFQ: ${safeCompany} - ${safeProduct}`,
+            source_name: 'website_rfq',
+            status: 'New Lead',
+            priority: parseInt(safeQuantity, 10) > 1000 ? 'High' : 'Medium',
+            lead_score: 85,
+            target_products: [safeProduct],
+            estimated_quantity: parseInt(safeQuantity, 10) || null,
+            qualification_notes: `Client: ${safeName} (${safeEmail}, ${safePhone}). Specs: ${specsFormatted}. Requirements: ${safeRequirements}`
+          })
+        });
+      } catch (sbErr) {
+        console.warn('Supabase inquiry insert error:', sbErr);
+      }
+    }
+
+    // Strategy 5: n8n Automation Engine Webhook Trigger
+    const n8nWebhook = process.env.N8N_INQUIRY_WEBHOOK_URL || process.env.N8N_WEBHOOK_URL;
+    if (n8nWebhook) {
+      try {
+        await fetch(n8nWebhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: 'website_inquiry_received',
+            client_name: safeName,
+            company_name: safeCompany,
+            email: safeEmail,
+            phone: safePhone,
+            country: safeCountry,
+            product: safeProduct,
+            quantity: safeQuantity,
+            specifications: specsFormatted,
+            requirements: safeRequirements,
+            timestamp: new Date().toISOString()
+          })
+        });
+      } catch (n8nErr) {
+        console.warn('n8n webhook dispatch error:', n8nErr);
+      }
+    }
+
     // Always log inquiry to Vercel logs so leads are never lost
     console.log(`[INQUIRY_RECEIVED_FOR_${recipientEmail}]:\n${textBody}`);
 

@@ -1,8 +1,8 @@
 @echo off
-title Push to GitHub (ismailbatti1/website-bulid)
+title Push to GitHub (Noor Layers MFG)
 setlocal
 echo ==============================================================
-echo   Pushing KhyberApex Portal to GitHub
+echo   Pushing Noor Layers MFG AI Operating System to GitHub
 echo   Repo: https://github.com/ismailbatti1/website-bulid.git
 echo ==============================================================
 echo.
