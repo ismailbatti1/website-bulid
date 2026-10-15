@@ -41,6 +41,36 @@ try {
             continue
         }
 
+        if ($urlPath -eq "api/chat") {
+            $reader = New-Object System.IO.StreamReader($request.InputStream, $request.ContentEncoding)
+            $body = $reader.ReadToEnd()
+            $reader.Close()
+            Write-Host "[LOCAL CHAT REQUEST]" -ForegroundColor Magenta
+            
+            $replyMsg = "Hello! Noor Layers MFG specializes in custom hoodies, leather jackets, tracksuits, and sportswear with private label branding. How many pieces do you need and what style are you looking for?"
+            if ($body -match "(?i)price|cost|quote|how much|rate") {
+                $replyMsg = "Our pricing is customized based on quantity, fabric GSM, embroidery/printing specs, and delivery location. Please share your required pieces and design to receive an exact quotation!"
+            } elseif ($body -match "(?i)moq|minimum") {
+                $replyMsg = "Our standard MOQ starts from just 25 to 50 pieces per style/color, including custom branding, woven labels, and custom fit grading."
+            } elseif ($body -match "(?i)sample") {
+                $replyMsg = "Yes! We manufacture custom pre-production physical samples with your branding before bulk production. Sample turnaround is 7-10 days."
+            } elseif ($body -match "(?i)contact|whatsapp|phone") {
+                $replyMsg = "You can contact Ismail Bhatti directly on WhatsApp at +92 315 4533297 or email ismailbatti1234@gmail.com."
+            } elseif ($body -match "(?i)hoodie|jacket|leather") {
+                $replyMsg = "Yes! We manufacture heavyweight French terry hoodies and genuine leather / varsity jackets with custom embroidery, puff print, and lining."
+            }
+
+            $escapedReply = $replyMsg.Replace('"', '\"')
+            $jsonResp = "{`"message`":`"$escapedReply`"}"
+            $bytes = [System.Text.Encoding]::UTF8.GetBytes($jsonResp)
+            $response.ContentType = "application/json; charset=utf-8"
+            $response.StatusCode = 200
+            $response.ContentLength64 = $bytes.Length
+            $response.OutputStream.Write($bytes, 0, $bytes.Length)
+            $response.Close()
+            continue
+        }
+
         if ([string]::IsNullOrWhiteSpace($urlPath)) {
             $urlPath = "index.html"
         }
